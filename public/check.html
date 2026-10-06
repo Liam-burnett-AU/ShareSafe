@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShareSafe — Check My Post</title>
+<meta name="description" content="Upload a post, photo or message and ShareSafe's AI will ask you the questions to think about before you share it.">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/site.js" defer></script>
+<script src="/assets/check.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="ShareSafe logo"><span>Share<span class="safe">Safe</span></span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/check" aria-current="page">Check My Post</a></li>
+      <li><a href="/impact">Impact &amp; Future</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<section style="padding-top:64px;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">AI Post Checker</div>
+      <h1 style="font-size:clamp(2rem,4.5vw,3rem); margin-bottom:14px;">Check before you <span class="grad-text">share</span></h1>
+      <p>Upload the photo or paste the text you're about to post. ShareSafe's AI will ask you the questions you should think about first. It won't judge you — it just helps you spot what you might have missed.</p>
+    </div>
+
+    <form class="tool-panel" id="check-form" novalidate>
+      <label class="field-label" for="post-text">What's the caption, message or text?</label>
+      <textarea id="post-text" rows="4" maxlength="2000" placeholder="e.g. Can't wait for the formal at Riverside High this Friday!! 🎉 meet at mine, 14 Smith St"></textarea>
+      <div class="field-hint"><span id="char-count">0</span> / 2000 characters</div>
+
+      <span class="field-label">Got a photo? (optional)</span>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload an image">
+        <strong>Click to upload</strong> or drag an image here<br>
+        <span class="field-hint">JPG, PNG or WebP · it's shrunk on your device and never stored</span>
+      </div>
+      <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="preview" id="preview">
+        <img id="preview-img" alt="Preview of your upload">
+        <button type="button" id="remove-img">Remove</button>
+      </div>
+
+      <label class="field-label" for="platform">Where are you posting it?</label>
+      <select id="platform">
+        <option value="">Not sure / somewhere else</option>
+        <option>Instagram</option>
+        <option>TikTok</option>
+        <option>Snapchat</option>
+        <option>Facebook</option>
+        <option>X (Twitter)</option>
+        <option>YouTube</option>
+        <option>Discord</option>
+        <option>A group chat</option>
+      </select>
+
+      <div class="tool-actions">
+        <button type="submit" class="btn btn-primary" id="submit-btn">Check my post</button>
+        <span class="quota" id="quota"></span>
+      </div>
+      <p class="field-hint" style="margin-top:12px;">To keep ShareSafe free for everyone, each person gets a limited number of AI checks per day. Please don't upload anything illegal or anyone's private information you don't have permission to share.</p>
+
+      <div class="notice" id="notice" role="alert"></div>
+
+      <div class="ai-result" id="ai-result" aria-live="polite">
+        <span class="verdict-badge" id="ai-badge"></span>
+        <h3 id="ai-title"></h3>
+        <p id="ai-summary"></p>
+        <h4 class="subhead">Before you post, ask yourself:</h4>
+        <ul class="ai-questions" id="ai-questions"></ul>
+        <h4 class="subhead">Tips</h4>
+        <ul class="result-tips" id="ai-tips"></ul>
+        <div class="notice info show" id="ai-ready" style="display:none;"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">No AI needed</div>
+      <h2>Quick 4-question check</h2>
+      <p>Out of AI checks, or sharing a news story or screenshot? Answer four quick questions before you hit share. Takes fifteen seconds, saves a lot of regret.</p>
+    </div>
+
+    <div class="tool-panel">
+      <div class="tool-progress">
+        <div class="seg"><div class="fill" id="fill-0"></div></div>
+        <div class="seg"><div class="fill" id="fill-1"></div></div>
+        <div class="seg"><div class="fill" id="fill-2"></div></div>
+        <div class="seg"><div class="fill" id="fill-3"></div></div>
+      </div>
+      <div id="quiz-body"></div>
+      <div class="tool-result" id="tool-result">
+        <div id="verdict-badge" class="verdict-badge"></div>
+        <h3 id="result-title"></h3>
+        <p id="result-desc"></p>
+        <ul class="result-tips" id="result-tips"></ul>
+        <button class="btn btn-ghost" style="margin-top:20px;" id="restart-btn">Check another one</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="tagline">Share<span class="grad-text">Safe</span> — Think before you post. We're here to help.</p>
+    <p><a href="/">Home</a> · <a href="/impact">Impact &amp; Future</a> · LB Dev</p>
+  </div>
+</footer>
+
+</body>
+</html>
