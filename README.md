@@ -30,13 +30,11 @@ wrangler.jsonc     Cloudflare config (assets, rate limit, KV, vars)
 npm install
 npx wrangler login
 
-# 1. Create the KV namespace for the daily quota, paste the printed id into wrangler.jsonc
-npx wrangler kv namespace create USAGE
-
-# 2. Add your Groq API key (get one at https://console.groq.com/keys)
+# 1. Add your Groq API key (get one at https://console.groq.com/keys)
+#    or add it in the dashboard: Settings → Variables and Secrets → Secret
 npx wrangler secret put GROQ_API_KEY
 
-# 3. Deploy
+# 2. Deploy (the USAGE KV namespace is created automatically on the first deploy)
 npm run deploy
 ```
 

@@ -29,10 +29,10 @@
     }
   ],
 
-  // Layer 2: daily quota — create with `npx wrangler kv namespace create USAGE`
-  // then paste the id it prints below.
+  // Layer 2: daily quota — no id needed: wrangler creates the KV namespace
+  // automatically on the first deploy and remembers it after that.
   "kv_namespaces": [
-    { "binding": "USAGE", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
+    { "binding": "USAGE" }
   ]
 
   // Optional custom domain (uncomment once the domain is on Cloudflare):
