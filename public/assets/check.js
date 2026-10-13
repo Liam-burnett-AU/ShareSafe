@@ -25,17 +25,19 @@
   }
   function clearNotice() { notice.className = 'notice'; notice.textContent = ''; }
 
-  function setQuota(remaining, limit) {
-    if (typeof remaining !== 'number') return;
-    quotaEl.textContent = `${remaining} of ${limit} AI checks left today`;
-    try { localStorage.setItem('ss-quota', JSON.stringify({ remaining, limit, day: new Date().toDateString() })); } catch {}
-    if (remaining <= 0) submitBtn.disabled = true;
+  // Everything lives in memory only — nothing is saved to the browser or the server.
+  // Refreshing the page wipes the upload, the AI's answer and this counter.
+  const MAX_CHECKS_PER_VISIT = 5;
+  let checksUsed = 0;
+  function updateQuota() {
+    const left = MAX_CHECKS_PER_VISIT - checksUsed;
+    quotaEl.textContent = `${left} of ${MAX_CHECKS_PER_VISIT} AI checks left`;
+    if (left <= 0) submitBtn.disabled = true;
   }
-  // Restore the last known quota for today (display only — the server enforces it)
-  try {
-    const saved = JSON.parse(localStorage.getItem('ss-quota') || 'null');
-    if (saved && saved.day === new Date().toDateString()) setQuota(saved.remaining, saved.limit);
-  } catch {}
+  updateQuota();
+
+  // Stop browsers restoring old text into the form after a refresh
+  window.addEventListener('pageshow', () => { form.reset(); $('char-count').textContent = '0'; });
 
   textEl.addEventListener('input', () => { $('char-count').textContent = textEl.value.length; });
 
@@ -171,21 +173,19 @@
         body: JSON.stringify({ text, platform: platformEl.value, image: imageDataUrl }),
       });
       const data = await res.json().catch(() => ({}));
-      const remaining = Number(res.headers.get('X-Quota-Remaining'));
-      const limit = Number(res.headers.get('X-Quota-Limit'));
-      if (res.headers.has('X-Quota-Remaining')) setQuota(remaining, limit);
 
       if (!res.ok) {
         showNotice(data.error || 'Something went wrong. Please try again in a moment.');
         return;
       }
+      checksUsed++;
       renderResult(data);
     } catch {
       showNotice("Couldn't reach ShareSafe. Check your internet connection and try again.");
     } finally {
       submitBtn.textContent = 'Check my post';
-      const saved = (() => { try { return JSON.parse(localStorage.getItem('ss-quota') || 'null'); } catch { return null; } })();
-      submitBtn.disabled = !!(saved && saved.day === new Date().toDateString() && saved.remaining <= 0);
+      submitBtn.disabled = false;
+      updateQuota();
     }
   });
 
