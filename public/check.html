@@ -35,7 +35,7 @@
       <p>Upload the photo or paste the text you're about to post. ShareSafe's AI will ask you the questions you should think about first. It won't judge you — it just helps you spot what you might have missed.</p>
     </div>
 
-    <form class="tool-panel" id="check-form" novalidate>
+    <form class="tool-panel" id="check-form" novalidate autocomplete="off">
       <label class="field-label" for="post-text">What's the caption, message or text?</label>
       <textarea id="post-text" rows="4" maxlength="2000" placeholder="e.g. Can't wait for the formal at Riverside High this Friday!! 🎉 meet at mine, 14 Smith St"></textarea>
       <div class="field-hint"><span id="char-count">0</span> / 2000 characters</div>
@@ -68,7 +68,7 @@
         <button type="submit" class="btn btn-primary" id="submit-btn">Check my post</button>
         <span class="quota" id="quota"></span>
       </div>
-      <p class="field-hint" style="margin-top:12px;">To keep ShareSafe free for everyone, each person gets a limited number of AI checks per day. Please don't upload anything illegal or anyone's private information you don't have permission to share.</p>
+      <p class="field-hint" style="margin-top:12px;">Nothing is saved. Your upload and the AI's answer only exist on this page and are deleted when you refresh or leave. To keep ShareSafe free for everyone, there's a limit on how many checks you can do. Please don't upload anything illegal or anyone's private information you don't have permission to share.</p>
 
       <div class="notice" id="notice" role="alert"></div>
 

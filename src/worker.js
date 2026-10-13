@@ -5,9 +5,11 @@
  * - POST /api/check sends the user's post (text and/or image) to Groq and
  *   returns reflective questions to think about before posting.
  *
- * Abuse protection (two layers):
- *   1. Burst rate limit  — Cloudflare Rate Limiting binding (RATE_LIMITER), e.g. 3 requests / 60 s per IP
- *   2. Daily usage quota — KV namespace (USAGE), e.g. 5 checks per IP per day
+ * Nothing is stored: no database, no KV, no logs of uploads. The AI's answer is
+ * sent straight back to the page and disappears when the page is refreshed.
+ *
+ * Abuse protection: Cloudflare Rate Limiting binding (RATE_LIMITER),
+ * e.g. 3 checks per 60 s per IP. It needs no IDs or storage to set up.
  *
  * Secrets: GROQ_API_KEY (set with `npx wrangler secret put GROQ_API_KEY`)
  */
@@ -66,28 +68,11 @@ async function handleCheck(request, env) {
   }
 
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const dailyLimit = Number(env.DAILY_LIMIT || 5);
-
-  // ---- Layer 1: burst rate limit ----
+  // ---- Rate limit ----
   if (env.RATE_LIMITER) {
     const { success } = await env.RATE_LIMITER.limit({ key: ip });
     if (!success) {
       return json({ error: "Whoa, slow down! You're checking too fast. Wait a minute and try again." }, 429, { 'Retry-After': '60' });
-    }
-  }
-
-  // ---- Layer 2: daily quota ----
-  const day = new Date().toISOString().slice(0, 10);
-  const quotaKey = `quota:${day}:${ip}`;
-  let used = 0;
-  if (env.USAGE) {
-    used = Number((await env.USAGE.get(quotaKey)) || 0);
-    if (used >= dailyLimit) {
-      return json(
-        { error: `You've used all ${dailyLimit} AI checks for today. Come back tomorrow, or try the quick 4-question check below.` },
-        429,
-        quotaHeaders(0, dailyLimit),
-      );
     }
   }
 
@@ -163,15 +148,7 @@ async function handleCheck(request, env) {
     return json({ error: 'The AI gave an unexpected answer. Please try again.' }, 502);
   }
 
-  // Only count successful checks against the daily quota
-  let remaining = dailyLimit;
-  if (env.USAGE) {
-    used += 1;
-    await env.USAGE.put(quotaKey, String(used), { expirationTtl: 60 * 60 * 26 });
-    remaining = Math.max(0, dailyLimit - used);
-  }
-
-  return json(result, 200, quotaHeaders(remaining, dailyLimit));
+  return json(result);
 }
 
 /** Keep only the fields we expect, as plain strings, with sensible limits. */
@@ -186,10 +163,6 @@ function sanitise(r) {
   const tips = (Array.isArray(r.tips) ? r.tips : []).filter((t) => typeof t === 'string').slice(0, 5).map((t) => t.slice(0, 300));
   if (!questions.length) throw new Error('No questions');
   return { risk, summary: str(r.summary, 600), questions, tips };
-}
-
-function quotaHeaders(remaining, limit) {
-  return { 'X-Quota-Remaining': String(remaining), 'X-Quota-Limit': String(limit) };
 }
 
 function json(obj, status = 200, headers = {}) {

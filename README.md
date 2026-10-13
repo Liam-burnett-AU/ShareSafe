@@ -20,9 +20,10 @@ wrangler.jsonc     Cloudflare config (assets, rate limit, KV, vars)
 
 ## Abuse protection
 
-1. **Burst rate limit** — Cloudflare Rate Limiting binding: 3 checks per 60 s per IP (`ratelimits` in `wrangler.jsonc`).
-2. **Daily quota** — KV namespace `USAGE`: `DAILY_LIMIT` checks per IP per day (default 5). Only successful checks count.
-3. Uploads are capped at ~4 MB, images are shrunk to 1024 px and re-encoded on the device (strips GPS/EXIF), and nothing is stored.
+1. **Rate limit** — Cloudflare Rate Limiting binding: 3 checks per 60 s per IP (`ratelimits` in `wrangler.jsonc`). No storage or IDs to set up.
+2. **Per-visit limit** — the page allows 5 AI checks per visit (in memory only).
+3. **Nothing is stored** — no database or KV. The AI's answer only lives on the page and is gone after a refresh.
+4. Uploads are capped at ~4 MB, images are shrunk to 1024 px and re-encoded on the device (strips GPS/EXIF), and nothing is stored.
 
 ## Deploy (step by step)
 
@@ -34,7 +35,7 @@ npx wrangler login
 #    or add it in the dashboard: Settings → Variables and Secrets → Secret
 npx wrangler secret put GROQ_API_KEY
 
-# 2. Deploy (the USAGE KV namespace is created automatically on the first deploy)
+# 2. Deploy
 npm run deploy
 ```
 
@@ -51,7 +52,6 @@ npm run dev                      # http://localhost:8787
 
 | Var | Default | Meaning |
 |-----|---------|---------|
-| `DAILY_LIMIT` | `5` | AI checks per person per day |
 | `GROQ_TEXT_MODEL` | `llama-3.3-70b-versatile` | Model for text-only checks |
 | `GROQ_VISION_MODEL` | `meta-llama/llama-4-scout-17b-16e-instruct` | Model for image checks |
 
