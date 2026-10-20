@@ -51,6 +51,8 @@ export default {
       return handleCheck(request, env);
     }
 
+    if (url.pathname === '/api/status') return handleStatus(env);
+
     // Everything else is a static file from /public
     return env.ASSETS.fetch(request);
   },
@@ -110,45 +112,99 @@ async function handleCheck(request, env) {
   ];
   if (image) userContent.push({ type: 'image_url', image_url: { url: image } });
 
-  const model = image ? env.GROQ_VISION_MODEL : env.GROQ_TEXT_MODEL;
+  // Groq retires models often, so try each model in the list until one works.
+  // Vision models can also read text, so they're a last resort for text-only checks.
+  const vision = modelList(env.GROQ_VISION_MODELS);
+  const models = image ? vision : [...new Set([...modelList(env.GROQ_TEXT_MODELS), ...vision])];
+  const messages = [
+    { role: 'system', content: SYSTEM_PROMPT },
+    { role: 'user', content: image ? userContent : userContent[0].text },
+  ];
 
-  let groqRes;
-  try {
-    groqRes = await fetch(GROQ_URL, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model,
-        temperature: 0.4,
-        max_completion_tokens: 900,
-        response_format: { type: 'json_object' },
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: image ? userContent : userContent[0].text },
-        ],
-      }),
-    });
-  } catch {
-    return json({ error: "Couldn't reach the AI right now. Please try again shortly." }, 502);
+  let result;
+  let lastStatus = 0;
+  for (const model of models) {
+    let groqRes;
+    try {
+      groqRes = await fetch(GROQ_URL, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          temperature: 0.4,
+          max_completion_tokens: 2048, // room for reasoning models' thinking + the JSON answer
+          response_format: { type: 'json_object' },
+          messages,
+        }),
+      });
+    } catch {
+      return json({ error: "Couldn't reach the AI right now. Please try again shortly." }, 502);
+    }
+
+    if (!groqRes.ok) {
+      lastStatus = groqRes.status;
+      console.error(`Groq error (${model})`, groqRes.status, await groqRes.text());
+      if (groqRes.status === 401) break;  // bad API key: no model will work
+      if (groqRes.status === 429) break;  // Groq rate limit: try again later
+      continue;                           // model retired / not supported: try the next one
+    }
+
+    try {
+      const data = await groqRes.json();
+      result = sanitise(parseJson(data.choices[0].message.content));
+      break;
+    } catch (err) {
+      console.error(`Bad answer from ${model}`, err);
+      lastStatus = 502;
+    }
   }
 
-  if (!groqRes.ok) {
-    console.error('Groq error', groqRes.status, await groqRes.text());
-    const msg = groqRes.status === 429
+  if (!result) {
+    const msg = lastStatus === 429
       ? 'ShareSafe is very busy right now. Please try again in a minute.'
       : 'The AI had a problem checking that. Please try again.';
     return json({ error: msg }, 502);
   }
 
-  let result;
-  try {
-    const data = await groqRes.json();
-    result = sanitise(JSON.parse(data.choices[0].message.content));
-  } catch {
-    return json({ error: 'The AI gave an unexpected answer. Please try again.' }, 502);
-  }
-
   return json(result);
+}
+
+/** GET /api/status — quick setup check: is the key set and which models can it use? */
+async function handleStatus(env) {
+  const textModels = modelList(env.GROQ_TEXT_MODELS);
+  const visionModels = modelList(env.GROQ_VISION_MODELS);
+  if (!env.GROQ_API_KEY) {
+    return json({ ok: false, problem: 'GROQ_API_KEY secret is not set on this Worker.' });
+  }
+  let res;
+  try {
+    res = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: `Bearer ${env.GROQ_API_KEY}` } });
+  } catch {
+    return json({ ok: false, problem: "Couldn't reach Groq." });
+  }
+  if (res.status === 401) return json({ ok: false, problem: 'Groq rejected the API key. Check GROQ_API_KEY is copied correctly.' });
+  if (!res.ok) return json({ ok: false, problem: `Groq returned HTTP ${res.status}.` });
+  const available = new Set(((await res.json()).data || []).map((m) => m.id));
+  const text = textModels.find((m) => available.has(m)) || null;
+  const vision = visionModels.find((m) => available.has(m)) || null;
+  return json({
+    ok: Boolean(text && vision),
+    textModel: text,
+    visionModel: vision,
+    problem: text && vision ? null : 'None of the configured models are available. Update GROQ_TEXT_MODELS / GROQ_VISION_MODELS in wrangler.jsonc.',
+  });
+}
+
+function modelList(value) {
+  return String(value || '').split(',').map((m) => m.trim()).filter(Boolean);
+}
+
+/** Parse the model's JSON, ignoring any <think> block or text around it. */
+function parseJson(content) {
+  const cleaned = String(content).replace(/<think>[\s\S]*?<\/think>/g, '');
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  return JSON.parse(cleaned.slice(start, end + 1));
 }
 
 /** Keep only the fields we expect, as plain strings, with sensible limits. */
