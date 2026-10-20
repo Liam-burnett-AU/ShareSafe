@@ -15,8 +15,10 @@
 
   // Non-secret settings. The Groq API key is a secret — see README.
   "vars": {
-    "GROQ_TEXT_MODEL": "llama-3.3-70b-versatile",
-    "GROQ_VISION_MODEL": "meta-llama/llama-4-scout-17b-16e-instruct"
+    // Comma-separated, tried in order. If Groq retires one, the next is used.
+    // Current list: https://console.groq.com/docs/models
+    "GROQ_TEXT_MODELS": "openai/gpt-oss-120b, qwen/qwen3.8-27b, qwen/qwen3.6-27b",
+    "GROQ_VISION_MODELS": "qwen/qwen3.8-27b, qwen/qwen3.6-27b"
   },
 
   // Rate limit — 3 AI checks per 60 seconds per IP (no storage or IDs needed)

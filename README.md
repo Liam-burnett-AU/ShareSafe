@@ -4,15 +4,17 @@ A multi-page website + AI post checker hosted on a **Cloudflare Worker**, using 
 
 | Page | Path | What's on it |
 |------|------|--------------|
-| Home | `/` | What ShareSafe is, how it works, the risks, safety toolkit, help lines |
-| Check My Post | `/check` | AI checker (upload text/image → AI asks questions to think about) + no-AI quick quiz |
+| Home | `/` | What ShareSafe is, The Problem (Data-to-Damage Cycle), Our Target Audience |
+| Research | `/research` | National data, Term 3 interviews, justification, improvements, references |
+| Check My Post | `/check` | AI checker (upload text/image → AI asks questions to think about) + Check Before You Share quiz |
+| Toolkit | `/toolkit` | Digital Safety Toolkit action cards + Australian help services |
 | Impact & Future | `/impact` | Our Impact, Our Future, Call to Action |
 
 ## Project layout
 
 ```
 public/            static site (served by Workers Static Assets)
-  index.html  check.html  impact.html
+  index.html  research.html  check.html  toolkit.html  impact.html
   assets/      styles.css, site.js, check.js, logo.webp, icon.png
 src/worker.js      Worker: serves the site + POST /api/check → Groq
 wrangler.jsonc     Cloudflare config (assets, rate limit, KV, vars)
@@ -52,7 +54,11 @@ npm run dev                      # http://localhost:8787
 
 | Var | Default | Meaning |
 |-----|---------|---------|
-| `GROQ_TEXT_MODEL` | `llama-3.3-70b-versatile` | Model for text-only checks |
-| `GROQ_VISION_MODEL` | `meta-llama/llama-4-scout-17b-16e-instruct` | Model for image checks |
+| `GROQ_TEXT_MODELS` | `openai/gpt-oss-120b, …` | Models for text-only checks, tried in order |
+| `GROQ_VISION_MODELS` | `qwen/qwen3.8-27b, …` | Models for image checks, tried in order |
 
-If Groq retires a model, swap the name for a current one from https://console.groq.com/docs/models.
+If Groq retires a model, the next one in the list is used. Add current names from https://console.groq.com/docs/models.
+
+## Checking the AI is set up
+
+Visit `/api/status` on the live site. It reports whether `GROQ_API_KEY` is set, whether Groq accepts it, and which configured models are available.
