@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShareSafe — Our Campaign</title>
+<meta name="description" content="Watch the ShareSafe campaign video: run the check before you share.">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/site.js" defer></script>
+<script src="/assets/campaign.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="ShareSafe logo"><span>Share<span class="safe">Safe</span></span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/problem">The Problem</a></li>
+      <li><a href="/check">Check My Post</a></li>
+      <li><a href="/toolkit">Toolkit</a></li>
+      <li><a href="/impact">Impact &amp; Future</a></li>
+      <li><a href="/campaign" aria-current="page">Campaign</a></li>
+      <li><a href="/research">Research</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Our Campaign</div>
+    <h1>Run the check <span class="grad-text">before you share.</span></h1>
+    <p class="lede">Our campaign has one simple message: a 15-second pause can stop a private message, an edited screenshot or a cruel "joke" turning into the Data-to-Damage Cycle. Watch the video, then pass it on.</p>
+
+    <!--
+      ▶ CAMPAIGN VIDEO: paste your link into data-video below. Any of these work:
+        YouTube:      https://www.youtube.com/watch?v=XXXXXXXXXXX   (or a youtu.be / Shorts link)
+        Vimeo:        https://vimeo.com/123456789
+        Google Drive: https://drive.google.com/file/d/FILE_ID/view   (sharing set to "Anyone with the link")
+        Video file:   /assets/campaign.mp4   (put the file in public/assets/, max 25 MB)
+      Leave it empty and the page shows "Video coming soon".
+    -->
+    <div class="video-frame" id="campaign-video" data-video="">
+      <div class="video-inner">
+        <div class="video-empty">
+          <div>
+            <div class="play" aria-hidden="true">▶</div>
+            <h3>Campaign video coming soon</h3>
+            <p>Check back shortly to watch the ShareSafe campaign.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="share-row">
+      <button class="btn btn-primary" id="share-btn" type="button">Share the campaign</button>
+      <a href="/check" class="btn btn-ghost">Run the check now →</a>
+      <span class="field-hint" id="share-msg" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The message</div>
+      <h2>Three things we want everyone to remember</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">⏸️</div>
+        <h3>Pause for 15 seconds</h3>
+        <p>Before you share, ask: where did this come from, who's in it, and would they want it out there?</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔁</div>
+        <h3>Break the cycle</h3>
+        <p>One shared screenshot can turn into exposed data, rumours and harassment. Not sharing it stops the cycle at step one.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Speaking up isn't snitching</h3>
+        <p>If something's gone wrong, getting help is the right move. The toolkit has clear next steps and Australian support services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-banner">
+      <div class="eyebrow">Join the campaign</div>
+      <h2>Help make the online spaces we live in <span class="grad-text">a little safer.</span></h2>
+      <p>Watch it, share it with your friends and group chats, and run the check next time you're about to post.</p>
+      <ul class="cta-list">
+        <li>🎬 Watch the video</li>
+        <li>📲 Share it</li>
+        <li>✅ Run the check</li>
+        <li>🏫 Bring it to your school</li>
+      </ul>
+      <div class="hero-cta">
+        <a href="/check" class="btn btn-primary">Run the check →</a>
+        <a href="/toolkit" class="btn btn-ghost">Open the toolkit</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="tagline">Share<span class="grad-text">Safe</span> — Think before you post. We're here to help.</p>
+    <p><a href="/">Home</a> · <a href="/problem">The Problem</a> · <a href="/check">Check my post</a> · <a href="/impact">Impact &amp; Future</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
