@@ -56,7 +56,7 @@ section{padding:88px 0;}
 .nav-links a:hover{color:var(--text); background:rgba(47,123,255,0.1);}
 .nav-links a[aria-current="page"]{color:var(--text); background:rgba(20,211,236,0.12); box-shadow:inset 0 0 0 1px rgba(20,211,236,0.35);}
 .nav-toggle{display:none; background:none; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:8px 12px; font-size:1rem; cursor:pointer;}
-@media (max-width:760px){
+@media (max-width:1020px){
   .nav-toggle{display:block;}
   .nav-links{display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; background:var(--bg-elevated); border-bottom:1px solid var(--line); padding:10px 16px 16px;}
   .nav-links.open{display:flex;}
@@ -268,3 +268,63 @@ footer a{color:var(--text-dim);}
 .refs li{overflow-wrap:anywhere; color:var(--text-dim); font-size:0.93rem; padding:10px 0 10px 28px; text-indent:-28px; padding-left:28px; border-bottom:1px solid var(--line);}
 .refs li:last-child{border-bottom:none;}
 .refs em{color:var(--text);}
+
+/* PAIRED BAR CHART (validated: #10a3bf / #7f6ff2 on #0f1830, all checks pass) */
+.chart{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin-top:32px; max-width:860px;}
+.chart h3{font-size:1.1rem;}
+.chart .sub{color:var(--text-dim); font-size:0.9rem; margin-top:4px;}
+.legend{display:flex; gap:18px; flex-wrap:wrap; margin:16px 0 8px; font-size:0.88rem; color:var(--text-dim);}
+.legend span{display:inline-flex; align-items:center; gap:8px;}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block;}
+.c-group{background:#10a3bf;} .c-comp{background:#7f6ff2;}
+.bar-row{display:grid; grid-template-columns:180px 1fr; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line);}
+.bar-row:last-child{border-bottom:none;}
+@media (max-width:600px){ .bar-row{grid-template-columns:1fr; gap:6px;} }
+.bar-label{font-size:0.92rem; color:var(--text);}
+.bars{display:grid; gap:2px;}
+.bar{position:relative; height:18px; display:flex; align-items:center; gap:8px;}
+.bar b{display:block; height:100%; border-radius:0 4px 4px 0; min-width:2px;}
+.bar em{font-style:normal; font-family:'JetBrains Mono'; font-size:0.8rem; color:var(--text-dim);}
+.bar:hover b,.bar:focus b{outline:2px solid var(--text); outline-offset:1px;}
+.bar[data-tip]:hover::after,.bar[data-tip]:focus::after{
+  content:attr(data-tip); position:absolute; left:0; bottom:calc(100% + 6px); z-index:5; white-space:nowrap;
+  background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:0.8rem;
+}
+.chart details{margin-top:14px; color:var(--text-dim); font-size:0.88rem;}
+.chart summary{cursor:pointer; color:var(--cyan);}
+
+/* DATA TABLE */
+.data-table{width:100%; border-collapse:collapse; margin-top:10px; font-size:0.9rem;}
+.data-table th,.data-table td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);}
+.data-table th{color:var(--text); font-family:'Outfit'; font-weight:600;}
+.data-table td{color:var(--text-dim);}
+.table-wrap{overflow-x:auto;}
+
+/* PROBLEM → SOLUTION */
+.fix-list{display:grid; gap:14px; margin-top:32px;}
+.fix{display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center; background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px;}
+.fix .arrow{color:var(--cyan); font-size:1.4rem; font-weight:700;}
+.fix .tag{display:block; margin-bottom:6px;}
+.fix p{color:var(--text-dim); font-size:0.94rem;}
+.fix strong{color:var(--text);}
+@media (max-width:760px){ .fix{grid-template-columns:1fr;} .fix .arrow{transform:rotate(90deg); justify-self:start;} }
+
+/* COST TABLE / FINANCE */
+.finance-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px;}
+@media (max-width:860px){ .finance-grid{grid-template-columns:1fr;} }
+.price{font-family:'Outfit'; font-weight:800; font-size:1.9rem; line-height:1.1;}
+.price small{font-size:0.9rem; font-weight:500; color:var(--text-dim);}
+
+/* CAMPAIGN VIDEO */
+.video-frame{
+  position:relative; margin-top:36px; border-radius:22px; padding:3px; background:var(--grad);
+  box-shadow:0 0 80px rgba(20,211,236,0.18); max-width:960px;
+}
+.video-inner{position:relative; aspect-ratio:16/9; border-radius:19px; overflow:hidden; background:var(--bg-card);}
+.video-inner iframe,.video-inner video{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000;}
+.video-empty{position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:24px;}
+.video-empty .play{width:72px; height:72px; border-radius:50%; background:var(--grad); display:grid; place-items:center; margin:0 auto 16px; color:#04101c; font-size:1.6rem;}
+.video-empty h3{font-size:1.3rem;}
+.video-empty p{color:var(--text-dim); margin-top:6px;}
+.share-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; align-items:center;}
+.share-row .field-hint{margin-left:4px;}

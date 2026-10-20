@@ -4,17 +4,19 @@ A multi-page website + AI post checker hosted on a **Cloudflare Worker**, using 
 
 | Page | Path | What's on it |
 |------|------|--------------|
-| Home | `/` | What ShareSafe is, The Problem (Data-to-Damage Cycle), Our Target Audience |
-| Research | `/research` | National data, Term 3 interviews, justification, improvements, references |
+| Home | `/` | What ShareSafe is, problem teaser |
+| The Problem | `/problem` | The Problem, Data-to-Damage Cycle, real-world data, who is most at risk (chart), justification |
+| Campaign | `/campaign` | Campaign video, key messages, share button |
+| Research | `/research` | Term 3 interviews, improvements, references |
 | Check My Post | `/check` | AI checker (upload text/image → AI asks questions to think about) + Check Before You Share quiz |
 | Toolkit | `/toolkit` | Digital Safety Toolkit action cards + Australian help services |
-| Impact & Future | `/impact` | Our Impact, Our Future, Call to Action |
+| Impact & Future | `/impact` | Our Impact, Our Future (roadmap, scale & growth, finances), Call to Action |
 
 ## Project layout
 
 ```
 public/            static site (served by Workers Static Assets)
-  index.html  research.html  check.html  toolkit.html  impact.html
+  index.html  problem.html  research.html  check.html  toolkit.html  impact.html  campaign.html
   assets/      styles.css, site.js, check.js, logo.webp, icon.png
 src/worker.js      Worker: serves the site + POST /api/check → Groq
 wrangler.jsonc     Cloudflare config (assets, rate limit, KV, vars)
@@ -62,3 +64,14 @@ If Groq retires a model, the next one in the list is used. Add current names fro
 ## Checking the AI is set up
 
 Visit `/api/status` on the live site. It reports whether `GROQ_API_KEY` is set, whether Groq accepts it, and which configured models are available.
+
+## Adding the campaign video
+
+The campaign video lives in `public/assets/campaign.mp4` (H.264) with `campaign.webm` (VP9) as a backup format and `campaign-poster.jpg` as the cover. The Worker serves videos itself (`run_worker_first`) so byte-range requests work on iPhone/Safari.
+
+To swap it, replace those files (max 25 MB each on Cloudflare), or set `data-video` in `public/campaign.html` to a YouTube, Vimeo or Google Drive link. To re-compress a new video:
+
+```bash
+ffmpeg -i input.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 1500k -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/assets/campaign.mp4
+ffmpeg -i input.mp4 -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 -c:a libopus -b:a 96k public/assets/campaign.webm
+```

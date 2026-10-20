@@ -53,6 +53,9 @@ export default {
 
     if (url.pathname === '/api/status') return handleStatus(env);
 
+    // Videos need byte-range support so they play on iPhone/Safari and can be scrubbed
+    if (/\.(mp4|webm)$/i.test(url.pathname)) return serveVideo(request, env);
+
     // Everything else is a static file from /public
     return env.ASSETS.fetch(request);
   },
@@ -167,6 +170,34 @@ async function handleCheck(request, env) {
   }
 
   return json(result);
+}
+
+/** Serve a video from static assets, answering Range requests with 206 Partial Content. */
+async function serveVideo(request, env) {
+  const asset = await env.ASSETS.fetch(new Request(request.url, { method: 'GET' }));
+  if (!asset.ok) return asset;
+
+  const headers = new Headers(asset.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('Cache-Control', 'public, max-age=86400');
+  const range = request.headers.get('Range');
+  const match = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!match) {
+    if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
+    return new Response(asset.body, { status: 200, headers });
+  }
+
+  const data = await asset.arrayBuffer();
+  const size = data.byteLength;
+  let start = match[1] === '' ? size - Number(match[2]) : Number(match[1]);
+  let end = match[1] === '' || match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+  if (Number.isNaN(start) || start < 0 || start >= size || start > end) {
+    headers.set('Content-Range', `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(request.method === 'HEAD' ? null : data.slice(start, end + 1), { status: 206, headers });
 }
 
 /** GET /api/status — quick setup check: is the key set and which models can it use? */

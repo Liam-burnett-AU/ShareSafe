@@ -10,7 +10,9 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Let the Worker serve videos so it can answer byte-range requests (needed by Safari/iPhone)
+    "run_worker_first": ["/assets/*.mp4", "/assets/*.webm"]
   },
 
   // Non-secret settings. The Groq API key is a secret — see README.
