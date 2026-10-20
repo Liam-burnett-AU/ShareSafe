@@ -19,10 +19,11 @@
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <ul class="nav-links">
       <li><a href="/">Home</a></li>
-      <li><a href="/research">Research</a></li>
+      <li><a href="/problem">The Problem</a></li>
       <li><a href="/check">Check My Post</a></li>
       <li><a href="/toolkit">Toolkit</a></li>
       <li><a href="/impact" aria-current="page">Impact &amp; Future</a></li>
+      <li><a href="/research">Research</a></li>
     </ul>
   </div>
 </nav>
@@ -36,6 +37,8 @@
     <div class="hero-cta">
       <a href="#impact" class="btn btn-ghost">Our Impact</a>
       <a href="#future" class="btn btn-ghost">Our Future</a>
+      <a href="#growth" class="btn btn-ghost">Scale &amp; Growth</a>
+      <a href="#finance" class="btn btn-ghost">Finances</a>
       <a href="#action" class="btn btn-primary">Get involved →</a>
     </div>
   </div>
@@ -139,6 +142,125 @@
         <p><strong>Additional features.</strong> Over time, an anonymous peer support option and direct reporting links could be added to tackle the trust barrier our interviews uncovered.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<!-- OUR FUTURE: SCALE & GROWTH -->
+<section id="growth" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Our Future · Scale &amp; Growth</div>
+      <h2>From one school to <span class="grad-text">everywhere online</span></h2>
+      <p>ShareSafe is built to grow without getting more expensive or less private. Here's how we'd scale it, stage by stage.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" style="margin-top:32px;">
+        <thead><tr><th>Stage</th><th>Where</th><th>Who it reaches</th><th>How we get there</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Pilot</strong></td><td>Sheldon College</td><td>Our own students and teachers</td><td>Launch at school, share in pastoral care and assemblies, collect feedback from students and the Head of Year</td></tr>
+          <tr><td><strong>2 · Local</strong></td><td>Schools across the Redlands</td><td>Students at other local high schools</td><td>Present to other schools and partner with Redland Community Centre</td></tr>
+          <tr><td><strong>3 · State &amp; national</strong></td><td>Queensland, then Australia</td><td>Any young person aged 13–25</td><td>Partner with eSafety and youth organisations to reach further than word of mouth</td></tr>
+          <tr><td><strong>4 · Everywhere online</strong></td><td>A privacy-first browser extension</td><td>Anyone, wherever they post</td><td>Build an extension that checks posts in place and never stores user data</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead" style="margin-top:44px;">Why ShareSafe can scale</h3>
+    <div class="grid-3" style="margin-top:16px;">
+      <div class="card">
+        <span class="tag">Infrastructure</span>
+        <h3>Runs on Cloudflare's global network</h3>
+        <p>There are no servers to manage. The same code works for 10 users or 100,000, and the free plan already covers 100,000 requests a day.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Privacy</span>
+        <h3>No database to grow</h3>
+        <p>With no accounts and nothing saved, more users never means more personal data to store, secure or lose.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Reliability</span>
+        <h3>Built to survive change</h3>
+        <p>The AI automatically switches to a backup model if one is retired, and the quiz and toolkit still work even without the AI.</p>
+      </div>
+    </div>
+
+    <h3 class="subhead" style="margin-top:44px;">How we'd measure growth, without tracking anyone</h3>
+    <div class="card" style="margin-top:16px; max-width:860px;">
+      <ul>
+        <li><strong>Visits and checks run</strong>, using cookie-free, anonymous totals only (no names, no profiles)</li>
+        <li><strong>Number of schools</strong> and organisations sharing ShareSafe</li>
+        <li><strong>Feedback surveys</strong> with students and teachers each term</li>
+        <li><strong>Toolkit link clicks</strong> to eSafety and Kids Helpline, showing people are getting help sooner</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUR FUTURE: FINANCES -->
+<section id="finance">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Our Future · Finances</div>
+      <h2>What it costs, and <span class="grad-text">how we'd fund it</span></h2>
+      <p>ShareSafe is cheap to run because it uses free hosting and pays only for the AI it actually uses. All figures are estimates in US dollars, based on Cloudflare's and Groq's published prices in October 2026.</p>
+    </div>
+
+    <div class="finance-grid">
+      <div class="card">
+        <span class="tag">Today</span>
+        <div class="price" style="margin-top:10px;">≈ $0 <small>/ month</small></div>
+        <p style="margin-top:10px;">The prototype runs on Cloudflare's free Workers plan, Groq's free tier is enough for testing, and it uses our existing domain.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Per text check</span>
+        <div class="price" style="margin-top:10px;">≈ $0.0006</div>
+        <p style="margin-top:10px;">That's about 1,700 text checks for US$1, using Groq's <code>gpt-oss-120b</code> at $0.15 in / $0.60 out per million tokens.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Per image check</span>
+        <div class="price" style="margin-top:10px;">≈ $0.004</div>
+        <p style="margin-top:10px;">That's about 250 image checks for US$1, using a vision model at about $0.60 in / $3.00 out per million tokens.</p>
+      </div>
+    </div>
+
+    <h3 class="subhead" style="margin-top:44px;">Running costs as we grow</h3>
+    <p class="field-hint" style="margin-top:6px;">Assumes each student runs 4 checks a month and half include an image (about US$0.0023 per check on average).</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Scale</th><th>Students</th><th>Checks / month</th><th>AI cost / month</th><th>Hosting / month</th><th>Total / month</th></tr></thead>
+        <tbody>
+          <tr><td>One school</td><td>1,000</td><td>4,000</td><td>≈ $9</td><td>$0 (free plan)</td><td><strong>≈ $9</strong></td></tr>
+          <tr><td>Redlands schools</td><td>10,000</td><td>40,000</td><td>≈ $92</td><td>$0 (free plan)</td><td><strong>≈ $92</strong></td></tr>
+          <tr><td>Statewide</td><td>100,000</td><td>400,000</td><td>≈ $920</td><td>$5 (Workers Paid, for extra headroom)</td><td><strong>≈ $925</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">That works out to roughly <strong>11 US cents per student per year</strong>. The quiz and toolkit cost nothing to run, because they don't use the AI.</p>
+
+    <h3 class="subhead" style="margin-top:44px;">How we'd fund it</h3>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <span class="tag">Our promise</span>
+        <h3>Always free for young people</h3>
+        <p>No ads, no paywall and we will never sell data. Charging students or selling their data would break the trust ShareSafe is built on.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Schools</span>
+        <h3>School sponsorship</h3>
+        <p>A school of 1,000 students could cover its own AI costs for about US$110 a year.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Grants</span>
+        <h3>Online safety grants</h3>
+        <p>eSafety's Online Safety Grants Program has funded online safety education projects by not-for-profits. Partnering with a registered not-for-profit, such as a community centre, would let ShareSafe apply.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Community</span>
+        <h3>Local grants &amp; sponsors</h3>
+        <p>Local council community grants, P&amp;C associations and local businesses could sponsor the Redlands rollout in exchange for a thank-you on the site, never ads.</p>
+      </div>
+    </div>
   </div>
 </section>
 

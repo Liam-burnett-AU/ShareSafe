@@ -4,17 +4,18 @@ A multi-page website + AI post checker hosted on a **Cloudflare Worker**, using 
 
 | Page | Path | What's on it |
 |------|------|--------------|
-| Home | `/` | What ShareSafe is, The Problem (Data-to-Damage Cycle), Our Target Audience |
-| Research | `/research` | National data, Term 3 interviews, justification, improvements, references |
+| Home | `/` | What ShareSafe is, problem teaser |
+| The Problem | `/problem` | The Problem, Data-to-Damage Cycle, real-world data, who is most at risk (chart), justification |
+| Research | `/research` | Term 3 interviews, improvements, references |
 | Check My Post | `/check` | AI checker (upload text/image → AI asks questions to think about) + Check Before You Share quiz |
 | Toolkit | `/toolkit` | Digital Safety Toolkit action cards + Australian help services |
-| Impact & Future | `/impact` | Our Impact, Our Future, Call to Action |
+| Impact & Future | `/impact` | Our Impact, Our Future (roadmap, scale & growth, finances), Call to Action |
 
 ## Project layout
 
 ```
 public/            static site (served by Workers Static Assets)
-  index.html  research.html  check.html  toolkit.html  impact.html
+  index.html  problem.html  research.html  check.html  toolkit.html  impact.html
   assets/      styles.css, site.js, check.js, logo.webp, icon.png
 src/worker.js      Worker: serves the site + POST /api/check → Groq
 wrangler.jsonc     Cloudflare config (assets, rate limit, KV, vars)
