@@ -67,4 +67,11 @@ Visit `/api/status` on the live site. It reports whether `GROQ_API_KEY` is set, 
 
 ## Adding the campaign video
 
-Open `public/campaign.html` and paste the link into `data-video=""` on the `#campaign-video` element. YouTube, Vimeo and Google Drive links work, or upload a video file to `public/assets/` (max 25 MB per file on Cloudflare) and use `/assets/campaign.mp4`.
+The campaign video lives in `public/assets/campaign.mp4` (H.264) with `campaign.webm` (VP9) as a backup format and `campaign-poster.jpg` as the cover. The Worker serves videos itself (`run_worker_first`) so byte-range requests work on iPhone/Safari.
+
+To swap it, replace those files (max 25 MB each on Cloudflare), or set `data-video` in `public/campaign.html` to a YouTube, Vimeo or Google Drive link. To re-compress a new video:
+
+```bash
+ffmpeg -i input.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 1500k -bufsize 3000k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/assets/campaign.mp4
+ffmpeg -i input.mp4 -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 -c:a libopus -b:a 96k public/assets/campaign.webm
+```

@@ -42,7 +42,14 @@
     inner.replaceChildren(frame);
   } else if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(link)) {
     const video = document.createElement('video');
-    video.src = link;
+    // Optional second format (e.g. WebM) for browsers without H.264; the browser picks the first it can play
+    const sources = [link, box.dataset.videoAlt].filter(Boolean);
+    for (const file of sources) {
+      const source = document.createElement('source');
+      source.src = file;
+      source.type = /\.webm/i.test(file) ? 'video/webm' : 'video/mp4';
+      video.append(source);
+    }
     video.controls = true;
     video.preload = 'metadata';
     video.playsInline = true;
