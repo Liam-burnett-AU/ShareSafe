@@ -328,3 +328,11 @@ footer a{color:var(--text-dim);}
 .video-empty p{color:var(--text-dim); margin-top:6px;}
 .share-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; align-items:center;}
 .share-row .field-hint{margin-left:4px;}
+
+/* TESTER VIDEO + ANSWERS */
+.tester-grid{display:grid; grid-template-columns:300px 1fr; gap:28px; align-items:start; margin-top:16px;}
+@media (max-width:820px){ .tester-grid{grid-template-columns:1fr;} }
+.tester-video{margin:0;}
+.tester-video video{width:100%; max-width:300px; aspect-ratio:9/16; display:block; border-radius:16px; border:1px solid rgba(20,211,236,0.35); background:#000;}
+@media (max-width:820px){ .tester-video video{margin:0 auto;} .tester-video figcaption{text-align:center;} }
+.tester-video figcaption{margin-top:8px;}
