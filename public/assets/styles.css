@@ -336,3 +336,10 @@ footer a{color:var(--text-dim);}
 .tester-video video{width:100%; max-width:300px; aspect-ratio:9/16; display:block; border-radius:16px; border:1px solid rgba(20,211,236,0.35); background:#000;}
 @media (max-width:820px){ .tester-video video{margin:0 auto;} .tester-video figcaption{text-align:center;} }
 .tester-video figcaption{margin-top:8px;}
+
+/* STAR RATING */
+.rating-card{display:inline-flex; align-items:center; gap:18px; background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 24px; margin-top:16px;}
+.stars{font-size:1.9rem; letter-spacing:4px; line-height:1;}
+.stars .on{color:var(--mid);}
+.stars .off{color:rgba(169,182,211,0.3);}
+.rating-card strong{font-family:'Outfit'; font-size:1.15rem;}
