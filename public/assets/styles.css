@@ -34,7 +34,7 @@ code,.mono{font-family:'JetBrains Mono', monospace;}
 a{color:var(--cyan);}
 img{max-width:100%; display:block;}
 .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
-section{padding:88px 0;}
+section{padding:88px 0; scroll-margin-top:64px;}
 .grad-text{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
 
 /* NAV */
